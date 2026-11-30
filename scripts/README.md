@@ -1,21 +1,16 @@
 # scripts/
 
-三个顺序用户入口是本目录仅有的实验步骤：
+The three sequential user entry points are the only experiment steps in this directory:
 
-1. `step1_smoke.py`：小规模真实 API 验收
-2. `step2_run.py`：跑主实验——收集单个数据集的 Debate 轨迹与单智能体基线，全部完成后立即做离线评分、标签、策略拟合与评估
-3. `step3_visualize.py`：渲染 CSV、HTML/SVG 报告、PNG 图表与结论
+1. `step1_smoke.py`: small-scale real-API acceptance check
+2. `step2_run.py`: the main experiment. Collects the Debate trajectories and the single-agent baseline for one dataset, then immediately runs offline scoring, labeling, policy fitting, and evaluation once collection is complete
+3. `step3_visualize.py`: renders the CSV, the HTML/SVG report, the PNG charts, and the conclusion
 
-也可用 `roundvalue smoke|run|visualize` 等价转发调用。
+They can also be invoked through the equivalent forwarding commands `roundvalue smoke|run|visualize`.
 
-`dev_selfcheck.py`、`dev_model_selfcheck.py`、`dev_single_selfcheck.py`、
-`dev_naming_selfcheck.py` 与 `dev_benchmark_selfcheck.py` 是纯离线自检工具，
-不属于实验步骤。
+`dev_selfcheck.py`, `dev_model_selfcheck.py`, `dev_single_selfcheck.py`, `dev_naming_selfcheck.py`, and `dev_benchmark_selfcheck.py` are fully offline self-check tools and are not experiment steps.
 
-另有两个可选的纯离线工具，同样不属于实验步骤、不调用模型：
+Two optional, fully offline utilities are likewise not experiment steps and never call a model:
 
-- `step4_paper_figures.py`：从已完成的 run 重新生成 `figure/` 下的图与 `figure_data.json`
-- `step5_trajectory_audit.py`：按已发表论文（doi:10.54254/2755-2721/2026.36917）的定义
-  复算完整轨迹审计——逐轮准确率、相邻轮修正/退化、ever-repair / ever-harm（含 Wilson
-  95% 区间）、六类轨迹原型、盲 Stage-1 正确候选出现 × Writer 修复，并写出
-  `figure/trajectory_audit.json`
+- `step4_paper_figures.py`: regenerates the figures and `figure_data.json` under `figure/` from completed runs
+- `step5_trajectory_audit.py`: recomputes the complete-trajectory audit as defined in the published paper (doi:10.54254/2755-2721/2026.36917): round accuracy, adjacent-round corrections/degradations, ever-repair / ever-harm (with 95% Wilson intervals), the six trajectory archetypes, and blind Stage-1 correct-candidate emergence × Writer repair. It writes `figure/trajectory_audit.json`

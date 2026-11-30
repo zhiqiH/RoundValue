@@ -247,7 +247,7 @@ Every node must return strict JSON. Visible output targets are derived from the 
 
 The final repair attempt asks for the answer only. If successful, the runner deterministically fills non-answer fields with an explicit placeholder and records the degradation in the trajectory's `fallback` field. It never silently edits an answer. If no usable answer is returned, the node fails truthfully. Unknown token, cache, cost, or latency values remain unknown rather than being replaced with zero.
 
-For the complete protocol and invariants, see [EXPERIMENT_ARCHITECTURE.md](EXPERIMENT_ARCHITECTURE.md) (written in Chinese).
+For the complete protocol and invariants, see [EXPERIMENT_ARCHITECTURE.md](EXPERIMENT_ARCHITECTURE.md).
 
 ## RoundValue stopping policy
 
