@@ -3,6 +3,7 @@
 [![Paper](https://img.shields.io/badge/Paper-ACE%20Vol.%20268-blue)](https://ace.ewaoa.com/article/view/36917)
 [![DOI](https://img.shields.io/badge/DOI-10.54254%2F2755--2721%2F2026.36917-informational)](https://doi.org/10.54254/2755-2721/2026.36917)
 ![Python](https://img.shields.io/badge/python-3.11%2B-brightgreen)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **A complete-trajectory audit of repair, harm, and correct-candidate non-uptake in multi-agent reasoning.**
 
@@ -412,8 +413,15 @@ RoundValue/
 ├── trajectories/              Raw task-level experimental evidence
 ├── CITATION.cff               Citation metadata for the published paper
 ├── EXPERIMENT_ARCHITECTURE.md Frozen protocol and implementation boundaries
+├── LICENSE                    MIT license for the code
 ├── pyproject.toml             Python package metadata and dependencies
 └── README.md
 ```
 
 Before committing experimental artifacts, inspect them for credentials, personal data, restricted model output, or anything else that should not be public. API keys should exist only in ignored local storage or environment variables.
+
+## License
+
+The source code in this repository is released under the [MIT License](LICENSE).
+
+The MIT License does not relicense third-party material. The benchmark files under `benchmark/` are derived from MMLU-Pro, HARP, and LogiQA 2.0 (and the legacy MATH set) and remain subject to their upstream licenses; see the dataset READMEs linked above. The published article is separately available under CC BY 4.0.

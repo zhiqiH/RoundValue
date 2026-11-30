@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Complete-trajectory audit of repair, harm, and correct-candidate non-uptake in multi-agent debate."
 readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
 authors = [{ name = "Zhiqi Hu" }]
 keywords = ["multi-agent deliberation", "trajectory audit", "answer degradation", "LLM debate"]
 dependencies = [

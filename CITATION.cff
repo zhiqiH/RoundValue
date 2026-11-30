@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this repository, please cite the paper below."
 title: "RoundValue"
 type: software
+license: MIT
 authors:
   - family-names: Hu
     given-names: Zhiqi
