@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper below."
+title: "RoundValue"
+type: software
+authors:
+  - family-names: Hu
+    given-names: Zhiqi
+    affiliation: "Lyle School of Engineering, Southern Methodist University"
+repository-code: "https://github.com/zhiqiH/RoundValue"
+url: "https://ace.ewaoa.com/article/view/36917"
+keywords:
+  - RoundValue
+  - multi-agent deliberation
+  - trajectory audit
+  - answer degradation
+preferred-citation:
+  type: article
+  title: "RoundValue: A Complete-Trajectory Audit of Repair, Harm, and Correct-Candidate Non-Uptake in Multi-agent Reasoning"
+  authors:
+    - family-names: Hu
+      given-names: Zhiqi
+      affiliation: "Lyle School of Engineering, Southern Methodist University"
+  journal: "Applied and Computational Engineering"
+  volume: 268
+  start: 16
+  end: 25
+  year: 2026
+  month: 9
+  doi: "10.54254/2755-2721/2026.36917"
+  url: "https://ace.ewaoa.com/article/view/36917"
+  notes: "Proceedings of the 4th International Conference on Machine Learning and Automation"

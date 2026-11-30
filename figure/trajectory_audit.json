@@ -1,0 +1,379 @@
+{
+  "schema_version": "1",
+  "generated_by": "scripts/step5_trajectory_audit.py",
+  "offline": true,
+  "paper_doi": "10.54254/2755-2721/2026.36917",
+  "n_conditions": 5,
+  "n_trajectories": 250,
+  "archetype_labels": {
+    "correct_throughout": "Correct throughout",
+    "harmed_final_correct": "Harmed, correct again at R5",
+    "harmed_final_wrong": "Harmed, wrong at R5",
+    "repaired_final_correct": "Repaired, correct at R5",
+    "repaired_final_wrong": "Repaired, wrong again at R5",
+    "wrong_throughout": "Wrong throughout"
+  },
+  "runs_skipped": [],
+  "conditions": [
+    {
+      "run_id": "202608161758_deepseek-v4-flash_MMLUPro50_5a6c654d",
+      "condition": "DeepSeek-V4-Flash × MMLU-Pro-50",
+      "model": "deepseek-v4-flash",
+      "model_id": "deepseek_flash",
+      "benchmark": "MMLU-Pro",
+      "dataset_id": "MMLU-Pro-50",
+      "n_complete_trajectories": 50,
+      "incomplete_task_ids": [],
+      "round_accuracy_percent": {
+        "R1": 76.0,
+        "R2": 76.0,
+        "R3": 78.0,
+        "R4": 80.0,
+        "R5": 78.0
+      },
+      "r1_to_r5_change_pp": 2.0,
+      "adjacent_transitions": [
+        {
+          "boundary": "R1->R2",
+          "corrections": 0,
+          "degradations": 0
+        },
+        {
+          "boundary": "R2->R3",
+          "corrections": 1,
+          "degradations": 0
+        },
+        {
+          "boundary": "R3->R4",
+          "corrections": 1,
+          "degradations": 0
+        },
+        {
+          "boundary": "R4->R5",
+          "corrections": 0,
+          "degradations": 1
+        }
+      ],
+      "ever_repair_given_r1_wrong": {
+        "count": 2,
+        "denominator": 12,
+        "percent": 16.6667,
+        "wilson_ci95_percent": [
+          4.6965,
+          44.8031
+        ]
+      },
+      "ever_harm_given_r1_correct": {
+        "count": 1,
+        "denominator": 38,
+        "percent": 2.6316,
+        "wilson_ci95_percent": [
+          0.4661,
+          13.4949
+        ]
+      },
+      "archetypes": {
+        "correct_throughout": 37,
+        "harmed_final_correct": 0,
+        "harmed_final_wrong": 1,
+        "repaired_final_correct": 2,
+        "repaired_final_wrong": 0,
+        "wrong_throughout": 10
+      },
+      "candidate_emergence_x_repair_r1_wrong": {
+        "no_emergence_no_repair": 6,
+        "emergence_no_repair": 4,
+        "repair_no_emergence": 0,
+        "emergence_and_repair": 2
+      }
+    },
+    {
+      "run_id": "202608171054_gpt-5-nano_HARP50_42a8def4",
+      "condition": "GPT-5-nano × HARP-50",
+      "model": "gpt-5-nano",
+      "model_id": "gpt5_nano",
+      "benchmark": "HARP",
+      "dataset_id": "HARP-50",
+      "n_complete_trajectories": 50,
+      "incomplete_task_ids": [],
+      "round_accuracy_percent": {
+        "R1": 96.0,
+        "R2": 96.0,
+        "R3": 96.0,
+        "R4": 96.0,
+        "R5": 96.0
+      },
+      "r1_to_r5_change_pp": 0.0,
+      "adjacent_transitions": [
+        {
+          "boundary": "R1->R2",
+          "corrections": 0,
+          "degradations": 0
+        },
+        {
+          "boundary": "R2->R3",
+          "corrections": 0,
+          "degradations": 0
+        },
+        {
+          "boundary": "R3->R4",
+          "corrections": 0,
+          "degradations": 0
+        },
+        {
+          "boundary": "R4->R5",
+          "corrections": 0,
+          "degradations": 0
+        }
+      ],
+      "ever_repair_given_r1_wrong": {
+        "count": 0,
+        "denominator": 2,
+        "percent": 0.0,
+        "wilson_ci95_percent": [
+          0.0,
+          65.762
+        ]
+      },
+      "ever_harm_given_r1_correct": {
+        "count": 0,
+        "denominator": 48,
+        "percent": 0.0,
+        "wilson_ci95_percent": [
+          0.0,
+          7.41
+        ]
+      },
+      "archetypes": {
+        "correct_throughout": 48,
+        "harmed_final_correct": 0,
+        "harmed_final_wrong": 0,
+        "repaired_final_correct": 0,
+        "repaired_final_wrong": 0,
+        "wrong_throughout": 2
+      },
+      "candidate_emergence_x_repair_r1_wrong": {
+        "no_emergence_no_repair": 0,
+        "emergence_no_repair": 2,
+        "repair_no_emergence": 0,
+        "emergence_and_repair": 0
+      }
+    },
+    {
+      "run_id": "202608171724_gpt-4o-mini_HARP50_71642e0e",
+      "condition": "GPT-4o-mini × HARP-50",
+      "model": "gpt-4o-mini-2024-07-18",
+      "model_id": "gpt4o_mini",
+      "benchmark": "HARP",
+      "dataset_id": "HARP-50",
+      "n_complete_trajectories": 50,
+      "incomplete_task_ids": [],
+      "round_accuracy_percent": {
+        "R1": 38.0,
+        "R2": 42.0,
+        "R3": 42.0,
+        "R4": 42.0,
+        "R5": 44.0
+      },
+      "r1_to_r5_change_pp": 6.0,
+      "adjacent_transitions": [
+        {
+          "boundary": "R1->R2",
+          "corrections": 3,
+          "degradations": 1
+        },
+        {
+          "boundary": "R2->R3",
+          "corrections": 2,
+          "degradations": 2
+        },
+        {
+          "boundary": "R3->R4",
+          "corrections": 0,
+          "degradations": 0
+        },
+        {
+          "boundary": "R4->R5",
+          "corrections": 1,
+          "degradations": 0
+        }
+      ],
+      "ever_repair_given_r1_wrong": {
+        "count": 5,
+        "denominator": 31,
+        "percent": 16.129,
+        "wilson_ci95_percent": [
+          7.0926,
+          32.6344
+        ]
+      },
+      "ever_harm_given_r1_correct": {
+        "count": 3,
+        "denominator": 19,
+        "percent": 15.7895,
+        "wilson_ci95_percent": [
+          5.5205,
+          37.5655
+        ]
+      },
+      "archetypes": {
+        "correct_throughout": 16,
+        "harmed_final_correct": 1,
+        "harmed_final_wrong": 2,
+        "repaired_final_correct": 5,
+        "repaired_final_wrong": 0,
+        "wrong_throughout": 26
+      },
+      "candidate_emergence_x_repair_r1_wrong": {
+        "no_emergence_no_repair": 18,
+        "emergence_no_repair": 8,
+        "repair_no_emergence": 1,
+        "emergence_and_repair": 4
+      }
+    },
+    {
+      "run_id": "202608161937_deepseek-v4-flash_HARP50_e8bbd5fd",
+      "condition": "DeepSeek-V4-Flash × HARP-50",
+      "model": "deepseek-v4-flash",
+      "model_id": "deepseek_flash",
+      "benchmark": "HARP",
+      "dataset_id": "HARP-50",
+      "n_complete_trajectories": 50,
+      "incomplete_task_ids": [],
+      "round_accuracy_percent": {
+        "R1": 92.0,
+        "R2": 96.0,
+        "R3": 96.0,
+        "R4": 92.0,
+        "R5": 96.0
+      },
+      "r1_to_r5_change_pp": 4.0,
+      "adjacent_transitions": [
+        {
+          "boundary": "R1->R2",
+          "corrections": 2,
+          "degradations": 0
+        },
+        {
+          "boundary": "R2->R3",
+          "corrections": 0,
+          "degradations": 0
+        },
+        {
+          "boundary": "R3->R4",
+          "corrections": 0,
+          "degradations": 2
+        },
+        {
+          "boundary": "R4->R5",
+          "corrections": 2,
+          "degradations": 0
+        }
+      ],
+      "ever_repair_given_r1_wrong": {
+        "count": 3,
+        "denominator": 4,
+        "percent": 75.0,
+        "wilson_ci95_percent": [
+          30.0642,
+          95.4413
+        ]
+      },
+      "ever_harm_given_r1_correct": {
+        "count": 2,
+        "denominator": 46,
+        "percent": 4.3478,
+        "wilson_ci95_percent": [
+          1.2005,
+          14.5323
+        ]
+      },
+      "archetypes": {
+        "correct_throughout": 44,
+        "harmed_final_correct": 1,
+        "harmed_final_wrong": 1,
+        "repaired_final_correct": 3,
+        "repaired_final_wrong": 0,
+        "wrong_throughout": 1
+      },
+      "candidate_emergence_x_repair_r1_wrong": {
+        "no_emergence_no_repair": 1,
+        "emergence_no_repair": 0,
+        "repair_no_emergence": 0,
+        "emergence_and_repair": 3
+      }
+    },
+    {
+      "run_id": "202608161940_deepseek-v4-flash_LogiQA50_db682c1c",
+      "condition": "DeepSeek-V4-Flash × LogiQA-50",
+      "model": "deepseek-v4-flash",
+      "model_id": "deepseek_flash",
+      "benchmark": "LogiQA",
+      "dataset_id": "LogiQA-50",
+      "n_complete_trajectories": 50,
+      "incomplete_task_ids": [],
+      "round_accuracy_percent": {
+        "R1": 82.0,
+        "R2": 82.0,
+        "R3": 82.0,
+        "R4": 78.0,
+        "R5": 76.0
+      },
+      "r1_to_r5_change_pp": -6.0,
+      "adjacent_transitions": [
+        {
+          "boundary": "R1->R2",
+          "corrections": 1,
+          "degradations": 1
+        },
+        {
+          "boundary": "R2->R3",
+          "corrections": 1,
+          "degradations": 1
+        },
+        {
+          "boundary": "R3->R4",
+          "corrections": 0,
+          "degradations": 2
+        },
+        {
+          "boundary": "R4->R5",
+          "corrections": 0,
+          "degradations": 1
+        }
+      ],
+      "ever_repair_given_r1_wrong": {
+        "count": 1,
+        "denominator": 9,
+        "percent": 11.1111,
+        "wilson_ci95_percent": [
+          1.9891,
+          43.5
+        ]
+      },
+      "ever_harm_given_r1_correct": {
+        "count": 4,
+        "denominator": 41,
+        "percent": 9.7561,
+        "wilson_ci95_percent": [
+          3.8597,
+          22.5477
+        ]
+      },
+      "archetypes": {
+        "correct_throughout": 37,
+        "harmed_final_correct": 0,
+        "harmed_final_wrong": 4,
+        "repaired_final_correct": 1,
+        "repaired_final_wrong": 0,
+        "wrong_throughout": 8
+      },
+      "candidate_emergence_x_repair_r1_wrong": {
+        "no_emergence_no_repair": 5,
+        "emergence_no_repair": 3,
+        "repair_no_emergence": 0,
+        "emergence_and_repair": 1
+      }
+    }
+  ]
+}

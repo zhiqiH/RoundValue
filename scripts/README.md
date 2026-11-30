@@ -11,3 +11,11 @@
 `dev_selfcheck.py`、`dev_model_selfcheck.py`、`dev_single_selfcheck.py`、
 `dev_naming_selfcheck.py` 与 `dev_benchmark_selfcheck.py` 是纯离线自检工具，
 不属于实验步骤。
+
+另有两个可选的纯离线工具，同样不属于实验步骤、不调用模型：
+
+- `step4_paper_figures.py`：从已完成的 run 重新生成 `figure/` 下的图与 `figure_data.json`
+- `step5_trajectory_audit.py`：按已发表论文（doi:10.54254/2755-2721/2026.36917）的定义
+  复算完整轨迹审计——逐轮准确率、相邻轮修正/退化、ever-repair / ever-harm（含 Wilson
+  95% 区间）、六类轨迹原型、盲 Stage-1 正确候选出现 × Writer 修复，并写出
+  `figure/trajectory_audit.json`

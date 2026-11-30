@@ -1,10 +1,96 @@
 # RoundValue
 
-**A reproducible framework for deciding when another round of multi-agent debate is worth the cost.**
+[![Paper](https://img.shields.io/badge/Paper-ACE%20Vol.%20268-blue)](https://ace.ewaoa.com/article/view/36917)
+[![DOI](https://img.shields.io/badge/DOI-10.54254%2F2755--2721%2F2026.36917-informational)](https://doi.org/10.54254/2755-2721/2026.36917)
+![Python](https://img.shields.io/badge/python-3.11%2B-brightgreen)
 
-RoundValue studies adaptive stopping in a fixed multi-agent debate topology. For each task, it records a complete debate trajectory of up to five rounds, learns a continuation policy from trajectory prefixes, and compares that policy with fixed-round baselines, a single-agent baseline, and a trajectory oracle.
+**A complete-trajectory audit of repair, harm, and correct-candidate non-uptake in multi-agent reasoning.**
 
-This repository contains the executable research artifacts: source code, frozen configurations, benchmark files, trajectories, results, and visualization utilities. The paper manuscript, submission figures, and bibliography are maintained separately.
+RoundValue records every round of a fixed five-round, seven-call-per-round multi-agent debate and audits what actually happens to the answer along the way: which errors get repaired, which correct answers get harmed, and how often the correct option appears among the candidates without ever being taken up by the Writer.
+
+This repository is the executable research artifact behind the paper:
+
+> Zhiqi Hu. **RoundValue: A Complete-Trajectory Audit of Repair, Harm, and Correct-Candidate Non-Uptake in Multi-agent Reasoning.** *Applied and Computational Engineering*, Vol. 268, pp. 16–25, 2026 (Proceedings of the 4th International Conference on Machine Learning and Automation). [doi:10.54254/2755-2721/2026.36917](https://doi.org/10.54254/2755-2721/2026.36917) · [article page](https://ace.ewaoa.com/article/view/36917) · [PDF](https://ace.ewaoa.com/article/view/36917.pdf)
+
+It contains the source code, frozen configurations, benchmark files, raw trajectories, derived results, and offline analysis utilities. The same stored trajectories also support the repository's adaptive-stopping experiments (a learned `STOP`/`CONTINUE` policy compared with fixed-round baselines, a single-agent baseline, and a trajectory oracle); those are documented below but are not the subject of the published paper.
+
+## Paper at a glance
+
+The paper asks three questions of the stored trajectories:
+
+1. **RQ1** – How do Writer correctness and adjacent correction/degradation events evolve across five rounds?
+2. **RQ2** – Which task-level trajectory archetypes occur, and how do their frequencies vary across conditions?
+3. **RQ3** – Among R1-wrong trajectories, how does blind Stage-1 correct-candidate emergence relate to Writer ever-repair?
+
+Main observations over seven 50-task model–benchmark conditions (350 trajectories):
+
+- R1-to-R5 accuracy changes range from **+6 to −6 percentage points**; intermediate rounds are not monotonic.
+- **Repair** of an R1 error occurs in six of seven conditions, and **harm** to an initially correct answer also occurs in six.
+- Aggregate accuracy hides task turnover: DeepSeek-V4-Flash × HARP gains two tasks at R1→R2, loses two at R3→R4, and gains two again at R4→R5.
+- The correct option **emerges in a blind Stage-1 candidate without any later Writer repair** in six of seven conditions, and two repairs occur without detected candidate emergence. Candidate emergence and Writer repair are distinct events.
+
+The findings are descriptive, not causal: each task has one sampled trajectory, several conditional denominators are small, and the seven conditions are not a factorial experiment.
+
+### Audit definitions
+
+Let `Q[i,t] ∈ {0,1}` be Writer correctness for task `i` after round `t` under binary exact-option scoring.
+
+| Term | Definition |
+|---|---|
+| Correction / degradation transition | `Q[i,t]=0 → Q[i,t+1]=1` / `Q[i,t]=1 → Q[i,t+1]=0` at one adjacent-round boundary |
+| Ever-repair | R1 wrong and correct at any of R2–R5 (denominator: R1-wrong tasks) |
+| Ever-harm | R1 correct and wrong at any of R2–R5 (denominator: R1-correct tasks) |
+| Six archetypes | correct throughout; harmed but correct again at R5; harmed and wrong at R5; repaired and correct at R5; repaired but wrong again at R5; wrong throughout |
+| Blind correct-candidate emergence | for R1-wrong tasks, the reference option appears in the structured `candidate_answer` of any Stage-1 Planner/Analyst/Critic at R2–R5 |
+| Non-uptake | emergence without any Writer repair in R2–R5 |
+
+Conditional rates are reported with 95% Wilson score intervals.
+
+### Conditions and where to find them
+
+| Condition | R1 → R5 | Ever repaired / R1 wrong | Ever harmed / R1 correct | Stored run |
+|---|---|---|---|---|
+| DeepSeek-V4-Flash × MMLU-Pro-50 | 76% → 78% | 2 / 12 (16.7%) | 1 / 38 (2.6%) | `202608161758_deepseek-v4-flash_MMLUPro50_5a6c654d` |
+| DeepSeek-V4-Flash × LogiQA-50 | 82% → 76% | 1 / 9 (11.1%) | 4 / 41 (9.8%) | `202608161940_deepseek-v4-flash_LogiQA50_db682c1c` |
+| DeepSeek-V4-Flash × HARP-50 | 92% → 96% | 3 / 4 (75.0%) | 2 / 46 (4.3%) | `202608161937_deepseek-v4-flash_HARP50_e8bbd5fd` |
+| GPT-5-nano × HARP-50 | 96% → 96% | 0 / 2 (0.0%) | 0 / 48 (0.0%) | `202608171054_gpt-5-nano_HARP50_42a8def4` |
+| GPT-4o-mini × HARP-50 | 38% → 44% | 5 / 31 (16.1%) | 3 / 19 (15.8%) | `202608171724_gpt-4o-mini_HARP50_71642e0e` |
+| Qwen2.5-7B-Instruct (Q5_K_M, local) × HARP-50 | 42% → 46% | 4 / 29 (13.8%) | 2 / 21 (9.5%) | not in this repository |
+| Mistral-7B-Instruct-v0.3 (Q8_0, local) × HARP-50 | 20% → 18% | 4 / 40 (10.0%) | 8 / 10 (80.0%) | not in this repository |
+
+> [!NOTE]
+> The five API-served conditions (250 trajectories) are stored here and their rows are recomputed from the raw artifacts by `scripts/step5_trajectory_audit.py`. The two locally served Ollama conditions (768-token output cap, 100 trajectories) are reported in the paper, but their trajectories and model profiles are not included in this repository; their rows above are quoted from the paper's Table 1.
+
+### Reproducing the paper's audit
+
+No API key or network access is needed:
+
+```bash
+python -m pip install -e .
+python scripts/step5_trajectory_audit.py
+```
+
+This prints the conditional repair/harm table, round accuracy with adjacent correction/degradation counts, the six-archetype partition, and the emergence × repair cross-tabulation for every stored run, and writes [`figure/trajectory_audit.json`](figure/trajectory_audit.json).
+
+Paper figures 1 and 2 correspond to [`figure/topology.png`](figure/topology.png) and [`figure/pipeline.png`](figure/pipeline.png). The `fig01`–`fig05` images in [`figure/`](figure/) are produced by `scripts/step4_paper_figures.py` from an earlier five-condition analysis that also covers the stopping policy; they are not the exact figures printed in the paper.
+
+## Citation
+
+```bibtex
+@article{hu2026roundvalue,
+  title   = {RoundValue: A Complete-Trajectory Audit of Repair, Harm, and Correct-Candidate Non-Uptake in Multi-agent Reasoning},
+  author  = {Hu, Zhiqi},
+  journal = {Applied and Computational Engineering},
+  volume  = {268},
+  pages   = {16--25},
+  year    = {2026},
+  doi     = {10.54254/2755-2721/2026.36917},
+  url     = {https://ace.ewaoa.com/article/view/36917},
+  note    = {Proceedings of the 4th International Conference on Machine Learning and Automation}
+}
+```
+
+GitHub's "Cite this repository" button reads the same metadata from [`CITATION.cff`](CITATION.cff). The article is open access under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Highlights
 
@@ -97,7 +183,13 @@ An optional, fully offline utility regenerates the publication figures from comp
 python scripts/step4_paper_figures.py
 ```
 
-This utility is separate from the three-command experimental workflow and has no model or network path.
+The paper's trajectory audit is a second offline utility:
+
+```bash
+python scripts/step5_trajectory_audit.py
+```
+
+Both utilities are separate from the three-command experimental workflow and have no model or network path.
 
 ## Frozen debate protocol
 
@@ -154,7 +246,7 @@ Every node must return strict JSON. Visible output targets are derived from the 
 
 The final repair attempt asks for the answer only. If successful, the runner deterministically fills non-answer fields with an explicit placeholder and records the degradation in the trajectory's `fallback` field. It never silently edits an answer. If no usable answer is returned, the node fails truthfully. Unknown token, cache, cost, or latency values remain unknown rather than being replaced with zero.
 
-For the complete protocol and invariants, see [EXPERIMENT_ARCHITECTURE.md](EXPERIMENT_ARCHITECTURE.md).
+For the complete protocol and invariants, see [EXPERIMENT_ARCHITECTURE.md](EXPERIMENT_ARCHITECTURE.md) (written in Chinese).
 
 ## RoundValue stopping policy
 
@@ -239,7 +331,7 @@ roundvalue run --model-id gpt4o_mini \
   --smoke-run-id <GPT4O_MINI_SMOKE_RUN_ID>
 ```
 
-The current profiles in [`configs/model_config.json`](configs/model_config.json) are:
+The current profiles in [`configs/model_config.json`](configs/model_config.json) are listed below. The locally served Ollama profiles used for the paper's Qwen and Mistral conditions are not part of this configuration file.
 
 | Profile | Provider / model | Temperature | Reasoning | Output ceiling |
 |---|---|---:|---|---:|
@@ -314,9 +406,11 @@ RoundValue/
 │   ├── step2_run.py           Collection and offline evaluation
 │   ├── step3_visualize.py     CSV, HTML/SVG, PNG, and conclusion rendering
 │   ├── step4_paper_figures.py Optional offline publication-figure utility
+│   ├── step5_trajectory_audit.py Offline trajectory audit (paper tables)
 │   └── dev_*.py               Offline development self-checks
 ├── src/                       Runners, scoring, policy, storage, and builders
 ├── trajectories/              Raw task-level experimental evidence
+├── CITATION.cff               Citation metadata for the published paper
 ├── EXPERIMENT_ARCHITECTURE.md Frozen protocol and implementation boundaries
 ├── pyproject.toml             Python package metadata and dependencies
 └── README.md

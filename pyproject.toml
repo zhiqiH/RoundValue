@@ -5,9 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "roundvalue"
 version = "0.1.0"
-description = "Reproducible multi-agent Debate pipeline with an automatic Single-Agent baseline."
+description = "Complete-trajectory audit of repair, harm, and correct-candidate non-uptake in multi-agent debate."
 readme = "README.md"
 requires-python = ">=3.11"
+authors = [{ name = "Zhiqi Hu" }]
+keywords = ["multi-agent deliberation", "trajectory audit", "answer degradation", "LLM debate"]
 dependencies = [
     "httpx>=0.27",
     "matplotlib>=3.8",
@@ -16,6 +18,10 @@ dependencies = [
 
 [project.optional-dependencies]
 benchmark-build = ["datasets>=3,<5"]
+
+[project.urls]
+Repository = "https://github.com/zhiqiH/RoundValue"
+Paper = "https://doi.org/10.54254/2755-2721/2026.36917"
 
 [project.scripts]
 roundvalue = "roundvalue_cli:main"

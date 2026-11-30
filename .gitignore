@@ -22,3 +22,6 @@ dist/
 .idea/
 .vscode/
 .cache/
+
+# draw.io backup files
+*.bkp
